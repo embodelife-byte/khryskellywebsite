@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khrys Kelly — Healing Artist & Alchemist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a08;
+    --deep: #111110;
+    --surface: #1a1918;
+    --gold: #c9a84c;
+    --gold-light: #e4cc7a;
+    --gold-dim: #8a7333;
+    --cream: #f0e8d8;
+    --cream-soft: #d4c9b4;
+    --warm-gray: #6b6560;
+    --amber: #d4890a;
+    --portals-orange: #e8960f;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Outfit', sans-serif;
+    --font-accent: 'Playfair Display', Georgia, serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── CURSOR GLOW ─── */
+  .cursor-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(10,10,8,0.9) 0%, transparent 100%);
+    transition: all 0.5s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(10,10,8,0.95);
+    backdrop-filter: blur(20px);
+    padding: 1rem 3rem;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--cream-soft);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 26px;
+    height: 1.5px;
+    background: var(--gold);
+    transition: all 0.3s;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 50%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 30%, rgba(212,137,10,0.03) 0%, transparent 60%);
+  }
+
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    pointer-events: none;
+  }
+
+  .hero-line {
+    position: absolute;
+    left: 3rem;
+    top: 30%;
+    height: 40%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold-dim), transparent);
+    opacity: 0;
+    animation: fadeSlideIn 2s 1s forwards;
+  }
+
+  .hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1.2s 0.3s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1.2s 0.6s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-accent);
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold-dim);
+    margin-top: 1rem;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 1.2s 0.9s forwards;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 2rem;
+    opacity: 0;
+    animation: expandWidth 1.5s 1.2s forwards;
+  }
+
+  .hero-tagline {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    opacity: 0;
+    animation: fadeUp 1.2s 1.5s forwards;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 2s forwards;
+  }
+
+  .scroll-indicator span {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold-dim), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ─── ABOUT ─── */
+  .about {
+    padding: 8rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-image-stack {
+    position: relative;
+    height: 700px;
+  }
+
+  .about-image-stack img {
+    position: absolute;
+    object-fit: cover;
+    border-radius: 2px;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .about-img-1 {
+    width: 65%;
+    height: 70%;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .about-img-2 {
+    width: 55%;
+    height: 55%;
+    bottom: 0;
+    right: 0;
+    z-index: 1;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .about-image-stack:hover .about-img-1 { transform: translate(-5px, -5px); }
+  .about-image-stack:hover .about-img-2 { transform: translate(5px, 5px); }
+
+  .about-frame {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 60%;
+    height: 60%;
+    border: 1px solid rgba(201,168,76,0.15);
+    z-index: 0;
+    border-radius: 2px;
+  }
+
+  .about-text { max-width: 520px; }
+
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .about-text h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--cream);
+    margin-bottom: 2rem;
+  }
+
+  .about-text h2 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .about-text p {
+    color: var(--cream-soft);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    line-height: 1.85;
+  }
+
+  .about-text p:first-of-type::first-letter {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    float: left;
+    line-height: 1;
+    margin-right: 0.5rem;
+    margin-top: 0.15rem;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .about-disciplines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+
+  .discipline-tag {
+    padding: 0.45rem 1.2rem;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50px;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    transition: all 0.3s;
+  }
+
+  .discipline-tag:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  /* ─── EXHIBITION ─── */
+  .exhibition {
+    padding: 6rem 0;
+    position: relative;
+  }
+
+  .exhibition-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(232,150,15,0.06) 0%, transparent 40%),
+      linear-gradient(225deg, rgba(201,168,76,0.04) 0%, transparent 40%);
+  }
+
+  .exhibition-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .exhibition-image {
+    position: relative;
+  }
+
+  .exhibition-image img {
+    width: 100%;
+    border-radius: 2px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  }
+
+  .exhibition-badge {
+    position: absolute;
+    top: -1.5rem;
+    right: -1.5rem;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--black);
+    animation: slowRotate 20s linear infinite;
+  }
+
+  .exhibition-text h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    color: var(--portals-orange);
+  }
+
+  .exhibition-text .show-subtitle {
+    font-family: var(--font-accent);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 2.5rem;
+  }
+
+  .exhibition-text p {
+    color: var(--cream-soft);
+    font-size: 0.95rem;
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .exhibition-details {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .detail-item {
+    padding: 1.25rem;
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 2px;
+    background: rgba(201,168,76,0.03);
+  }
+
+  .detail-item .label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .detail-item .value {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  .rsvp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding: 1rem 2.5rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rsvp-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-101%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 0;
+  }
+
+  .rsvp-btn:hover::before { transform: translateX(0); }
+  .rsvp-btn:hover { color: var(--black); }
+  .rsvp-btn span { position: relative; z-index: 1; }
+
+  .rsvp-arrow {
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s;
+  }
+
+  .rsvp-btn:hover .rsvp-arrow { transform: translateX(4px); }
+
+  /* ─── PRACTICE / STILL LIFE ─── */
+  .practice {
+    padding: 8rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .practice-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 5rem;
+  }
+
+  .practice-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: var(--cream);
+  }
+
+  .practice-header p {
+    color: var(--cream-soft);
+    font-size: 0.95rem;
+    line-height: 1.85;
+    font-weight: 300;
+  }
+
+  .practice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .practice-card {
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 2px;
+    background: rgba(201,168,76,0.02);
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .practice-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  .practice-card:hover { 
+    border-color: rgba(201,168,76,0.2);
+    background: rgba(201,168,76,0.04);
+    transform: translateY(-4px);
+  }
+
+  .practice-card:hover::before { opacity: 1; }
+
+  .practice-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    display: block;
+    opacity: 0.8;
+  }
+
+  .practice-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+  }
+
+  .practice-card p {
+    color: var(--cream-soft);
+    font-size: 0.85rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ─── STILL LIFE DIVIDER ─── */
+  .still-life-break {
+    width: 100%;
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .still-life-break img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7) saturate(1.1);
+  }
+
+  .still-life-break::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, var(--black) 0%, transparent 30%),
+      linear-gradient(to bottom, var(--black) 0%, transparent 30%);
+  }
+
+  .still-life-quote {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    text-align: center;
+    max-width: 600px;
+    padding: 0 2rem;
+  }
+
+  .still-life-quote blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.5;
+  }
+
+  .still-life-quote .attribution {
+    margin-top: 1.5rem;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ─── PHILOSOPHY ─── */
+  .philosophy {
+    padding: 6rem 3rem 8rem;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .philosophy h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 300;
+    line-height: 1.3;
+    color: var(--cream);
+    margin-bottom: 2rem;
+  }
+
+  .philosophy p {
+    color: var(--cream-soft);
+    font-size: 1rem;
+    line-height: 2;
+    font-weight: 300;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 4rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: var(--warm-gray);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 0.7rem;
+    color: var(--warm-gray);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; }
+    to { opacity: 0.4; }
+  }
+
+  @keyframes expandWidth {
+    from { opacity: 0; width: 0; }
+    to { opacity: 1; width: 60px; }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 0.8; transform: scaleY(1.3); transform-origin: top; }
+  }
+
+  @keyframes slowRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      padding: 5rem 2rem;
+    }
+
+    .about-image-stack {
+      height: 500px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .exhibition-inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      padding: 0 2rem;
+    }
+
+    .practice-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .exhibition-details {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    footer {
+      flex-direction: column;
+      gap: 2rem;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav.scrolled { padding: 0.8rem 1.5rem; }
+
+    .nav-links { display: none; }
+    .nav-links.active {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: rgba(10,10,8,0.97);
+      padding: 2rem;
+      gap: 1.5rem;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .menu-toggle { display: flex; }
+
+    .about-image-stack { height: 400px; }
+    .about-img-1 { width: 70%; height: 65%; }
+    .about-img-2 { width: 60%; height: 50%; }
+    .hero-line { display: none; }
+
+    .about { padding: 4rem 1.5rem; }
+    .practice { padding: 4rem 1.5rem; }
+    .philosophy { padding: 4rem 1.5rem; }
+
+    .still-life-break { height: 350px; }
+
+    .exhibition-details { grid-template-columns: 1fr; }
+
+    footer { padding: 3rem 1.5rem; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+<!-- ─── NAVIGATION ─── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Khrys Kelly</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#exhibition">Exhibition</a></li>
+    <li><a href="#practice">Practice</a></li>
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Healing Artist &bull; Alchemist &bull; Reiki Master</p>
+    <h1 class="hero-name">Khrys <em>Kelly</em></h1>
+    <p class="hero-subtitle">Where art becomes ceremony &amp; adornment becomes healing</p>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">Embode Healing Arts &nbsp;&middot;&nbsp; Miami</p>
+  </div>
+  <div class="scroll-indicator">
+    <span>Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section class="about" id="about">
+  <div class="about-image-stack reveal">
+    <div class="about-frame"></div>
+    <img src="khrys_headshot.jpeg" alt="Khrys Kelly portrait" class="about-img-1">
+    <img src="khrys_portrait.jpeg" alt="Khrys Kelly" class="about-img-2">
+  </div>
+  <div class="about-text reveal reveal-delay-1">
+    <div class="section-label">The Artist</div>
+    <h2>An Artisan of the <em>Intangible</em></h2>
+    <p>Khrys Kelly has spent a lifetime dissolving the boundaries between creative disciplines and spiritual practice. A formally trained designer with an innate connection to the metaphysical, she arrived at a singular realization: that art, healing, and adornment are not separate pursuits but facets of one sacred impulse. Today, through her atelier Embode Healing Arts, she channels that understanding into works that resonate on frequencies both visible and felt.</p>
+    <p>Known in many circles as The Global Goddess, Khrys is a Reiki Master Teacher, licensed massage therapist, and multidisciplinary artist whose creations — from hand-wrought gemstone jewelry to bespoke textiles and botanical body preparations — are each infused with intentional Reiki energy. Her work does not merely adorn; it transmutes.</p>
+    <div class="about-disciplines">
+      <span class="discipline-tag">Jewelry Design</span>
+      <span class="discipline-tag">Reiki Master</span>
+      <span class="discipline-tag">Textile Arts</span>
+      <span class="discipline-tag">Bodywork</span>
+      <span class="discipline-tag">Botanical Alchemy</span>
+      <span class="discipline-tag">Energy Healing</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXHIBITION ─── -->
+<section class="exhibition" id="exhibition">
+  <div class="exhibition-bg"></div>
+  <div class="exhibition-inner">
+    <div class="exhibition-image reveal">
+      <img src="portals.png" alt="PORTALS — An Honoring of the Divine Feminine">
+      <div class="exhibition-badge">Coming<br>Soon</div>
+    </div>
+    <div class="exhibition-text reveal reveal-delay-1">
+      <div class="section-label">Upcoming Exhibition</div>
+      <h2>Portals</h2>
+      <p class="show-subtitle">An Honoring of the Divine Feminine</p>
+      <p>Khrys Kelly's forthcoming exhibition at The Green Space is a deeply considered meditation on the body as threshold — a living portal through which creation, intuition, and ancestral memory converge. Drawing from sacred iconography and her own spiritual lineage, <em>Portals</em> weaves together sculpture, textile installation, and ceremonial adornment to explore the divine feminine as both origin point and infinite possibility.</p>
+      <p>This is not simply a show to be observed — it is a multi-sensory invocation designed to be felt. Expect an immersive environment where energy work, sound, and visual art collapse the distance between viewer and the sacred.</p>
+      <div class="exhibition-details">
+        <div class="detail-item">
+          <div class="label">Venue</div>
+          <div class="value">The Green Space</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Medium</div>
+          <div class="value">Multi-Sensory Installation</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Theme</div>
+          <div class="value">Divine Feminine</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Experience</div>
+          <div class="value">Immersive &amp; Ceremonial</div>
+        </div>
+      </div>
+      <a href="#contact" class="rsvp-btn">
+        <span>Request an Invitation</span>
+        <svg class="rsvp-arrow" width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M1 6h17M13 1l5 5-5 5" stroke="currentColor" stroke-width="1.2"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STILL LIFE DIVIDER ─── -->
+<div class="still-life-break">
+  <img src="still_life.jpeg" alt="Sacred objects from the studio of Khrys Kelly">
+  <div class="still-life-quote">
+    <blockquote>&ldquo;The thing that sets me apart is simple — I made it and infused my heart into it.&rdquo;</blockquote>
+    <div class="attribution">&mdash; Khrys Kelly</div>
+  </div>
+</div>
+
+<!-- ─── PRACTICE ─── -->
+<section class="practice" id="practice">
+  <div class="practice-header reveal">
+    <div class="section-label" style="justify-content:center;">The Practice</div>
+    <h2>Three Pillars of <em style="font-style:italic;color:var(--gold-light);">Embode</em></h2>
+    <p>Every creation begins with intention. Through Embode Healing Arts, Khrys weaves Reiki energy, ancestral wisdom, and artisan craft into objects and experiences that nourish the body, adorn the spirit, and activate the unseen.</p>
+  </div>
+  <div class="practice-grid">
+    <div class="practice-card reveal">
+      <span class="practice-icon">✦</span>
+      <h3>The Global Goddess Collection</h3>
+      <p>Timeless jewelry designs forged with high-energy gemstones and precious metals. Each piece is hand-selected and Reiki-infused — designed not only to complement the wearer's aesthetic but to amplify their energetic field. Adornment as armor. Beauty as frequency.</p>
+    </div>
+    <div class="practice-card reveal reveal-delay-1">
+      <span class="practice-icon">◈</span>
+      <h3>Textiles &amp; Body Alchemy</h3>
+      <p>From streamlined garments emphasizing versatility and comfort to hand-blended botanical body butters and oils — every offering carries intentional healing energy. These are preparations in the truest sense: anointing the body for whatever the day demands.</p>
+    </div>
+    <div class="practice-card reveal reveal-delay-2">
+      <span class="practice-icon">◎</span>
+      <h3>Bodywork &amp; Energy Healing</h3>
+      <p>As a licensed massage therapist and Reiki Master Teacher, Khrys's healing practice is the bedrock of all she creates. Through hands-on bodywork and energetic attunement, she facilitates deep release, restoration, and the remembering of one's own innate wholeness.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PHILOSOPHY ─── -->
+<section class="philosophy" id="philosophy">
+  <div class="reveal">
+    <div class="section-label" style="justify-content:center;">Philosophy</div>
+    <h2>Success is a lightness of heart while doing what you love — and sustaining a life from it.</h2>
+    <p>Khrys Kelly's path has not been without profound challenge. Through loss, through reinvention, through the quiet alchemy of turning pain into beauty, she has emerged with a practice rooted in radical resilience and an unshakable belief in the interconnectedness of all things. Her vision now extends toward the creation of a multi-sensory hybrid events space — a sanctuary where art, healing, sound, and community converge under one roof.</p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer id="contact">
+  <div class="footer-brand">Embode Healing Arts</div>
+  <ul class="footer-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Email</a></li>
+    <li><a href="#">The Green Space</a></li>
+  </ul>
+  <div class="footer-copy">&copy; 2026 Khrys Kelly. All rights reserved.</div>
+</footer>
+
+<script>
+  // Cursor glow
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('active'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

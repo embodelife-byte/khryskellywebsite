@@ -1,0 +1,29 @@
+# robots.txt for Embode Healing Arts
+# https://embodehealingarts.com/robots.txt
+
+User-agent: *
+Allow: /
+
+Crawl-delay: 1
+
+Disallow: /admin/
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /account/
+Disallow: /orders/
+Disallow: /*.json$
+Disallow: /search
+Disallow: /collections/*+*
+Disallow: /collections/*%2B*
+Disallow: /collections/*%2b*
+Disallow: /*/collections/*sort_by*
+Disallow: /*sort_by=*
+Disallow: /*?variant=*
+
+Allow: /collections/
+Allow: /products/
+Allow: /pages/
+Allow: /blogs/
+Allow: /images/
+
+Sitemap: https://embodehealingarts.com/sitemap.xml
